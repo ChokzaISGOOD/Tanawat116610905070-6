@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SneakerHub - รองเท้าที่ใช่ สำหรับคนชอบเดิน</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #feca57;
+            --dark-color: #2d3436;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            color: var(--dark-color);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            animation: fadeInUp 1.2s ease-out;
+        }
+        .hero-img {
+            animation: float 3s ease-in-out infinite;
+            max-width: 100%;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Product Card */
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .product-img-container {
+            height: 250px;
+            background-color: #f1f2f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-img-container img {
+            transform: scale(1.1);
+        }
+        .btn-cart {
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: 50px;
+            padding: 8px 20px;
+        }
+        .btn-cart:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .price-tag {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* Features Section */
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+        .feature-box:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        .feature-box i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .feature-box:hover i {
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        /* Utilities */
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-lightning-charge-fill"></i> SneakerHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">หน้าแรก</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">สินค้า</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">เกี่ยวกับเรา</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">ติดต่อ</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="nav-link btn btn-dark text-white px-3 rounded-pill" href="#"><i class="bi bi-bag"></i> ตะกร้า (0)</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 hero-content">
+                    <h1>ก้าวสู่การผจญภัย<br>ด้วยรองเท้าที่ใช่</h1>
+                    <p class="text-muted mb-4">คอลเลกชันใหม่ล่าสุด ดีไซน์ทันสมัย สวมใส่สบาย เหมาะกับทุกการเดินทางของคุณ</p>
+                    <a href="#products" class="btn btn-dark btn-lg rounded-pill px-5 py-3 me-2">ช้อปเลย</a>
+                    <a href="#" class="btn btn-outline-dark btn-lg rounded-pill px-4 py-3">ดูคอลเลกชัน</a>
+                </div>
+                <div class="col-md-6 text-center">
+                    <!-- ใช้รูปภาพ placeholder แทนรองเท้าจริง -->
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sneaker" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-md-3 col-6">
+                    <div class="feature-box">
+                        <i class="bi bi-truck"></i>
+                        <h5>ส่งฟรี</h5>
+                        <p class="small mb-0">ฟรีค่าจัดส่งทั่วประเทศ</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="feature-box">
+                        <i class="bi bi-shield-check"></i>
+                        <h5>ของแท้ 100%</h5>
+                        <p class="small mb-0">รับประกันสินค้าแท้</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="feature-box">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        <h5>คืนได้ง่าย</h5>
+                        <p class="small mb-0">เปลี่ยนใจได้ภายใน 7 วัน</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="feature-box">
+                        <i class="bi bi-headset"></i>
+                        <h5>บริการ 24/7</h5>
+                        <p class="small mb-0">ทีมงานพร้อมดูแลคุณ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-5">
+        <div class="container text-center">
+            <h2 class="section-title">สินค้าขายดี</h2>
+            <div class="row g-4 mt-4">
+                <!-- Product 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="product-img-container">
+                            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Shoe 1">
+                        </div>
+                        <div class="card-body text-start">
+                            <h6 class="card-title">Nike Air Max 270</h6>
+                            <p class="card-text text-muted small">รองเท้าวิ่ง เบาสบาย รองรับน้ำหนักได้ดี</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">฿4,500</span>
+                                <a href="#" class="btn btn-cart btn-sm"><i class="bi bi-plus-lg"></i> เพิ่ม</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="product-img-container">
+                            <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Shoe 2">
+                        </div>
+                        <div class="card-body text-start">
+                            <h6 class="card-title">Classic Leather</h6>
+                            <p class="card-text text-muted small">หนังแท้ สไตล์มินิมอล ใส่ได้ทุกโอกาส</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">฿3,200</span>
+                                <a href="#" class="btn btn-cart btn-sm"><i class="bi bi-plus-lg"></i> เพิ่ม</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="product-img-container">
+                            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Shoe 3">
+                        </div>
+                        <div class="card-body text-start">
+                            <h6 class="card-title">Urban Runner</h6>
+                            <p class="card-text text-muted small">สีคลาสสิก ดูแลทำความสะอาดง่าย</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">฿2,890</span>
+                                <a href="#" class="btn btn-cart btn-sm"><i class="bi bi-plus-lg"></i> เพิ่ม</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="product-img-container">
+                            <img src="https://images.unsplash.com/photo-1603808033192-082d6919d3e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Shoe 4">
+                        </div>
+                        <div class="card-body text-start">
+                            <h6 class="card-title">Sport Lite V2</h6>
+                            <p class="card-text text-muted small">เน้นการระบายอากาศ ไม่อับชื้น</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">฿1,950</span>
+                                <a href="#" class="btn btn-cart btn-sm"><i class="bi bi-plus-lg"></i> เพิ่ม</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="text-white mb-3"><i class="bi bi-lightning-charge-fill"></i> SneakerHub</h4>
+                    <p class="text-white-50">ร้านค้ารองเท้าออนไลน์ที่มีสินค้าคุณภาพดี ราคายุติธรรม พร้อมบริการจัดส่งรวดเร็วทั่วประเทศ</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-white mb-3">ลิงก์เมนู</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li><a href="#" class="text-white-50 text-decoration-none">หน้าแรก</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">สินค้าทั้งหมด</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">วิธีการสั่งซื้อ</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">ติดต่อเรา</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-white mb-3">ติดต่อเรา</h5>
+                    <p class="text-white-50"><i class="bi bi-pin-map"></i> 123 ถนนสุขุมวิท กรุงเทพฯ</p>
+                    <p class="text-white-50"><i class="bi bi-telephone"></i> 02-xxx-xxxx</p>
+                    <p class="text-white-50"><i class="bi bi-envelope"></i> email@example.com</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-white me-3 fs-4"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3 fs-4"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-3 fs-4"><i class="bi bi-line"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="text-center text-white-50 mb-0">© 2023 SneakerHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<div id="chat-widget-container" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; font-family: 'Prompt', sans-serif;">
+    <div id="chat-window" style="display: none; width: 350px; height: 500px; background: white; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); overflow: hidden; margin-bottom: 15px; border: 1px solid #eee;">
+        <div style="background: #ff6b6b; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 600;"><i class="bi bi-robot"></i> SneakerHub AI</span>
+            <button onclick="toggleChat()" style="background: none; border: none; color: white; cursor: pointer; font-size: 20px;">&times;</button>
+        </div>
+        <iframe 
+            src="https://64e7d8cb5d723a78b8.gradio.live" 
+            width="100%" 
+            height="440px" 
+            frameborder="0"
+            allow="microphone">
+        </iframe>
+    </div>
+
+    <button onclick="toggleChat()" style="width: 60px; height: 60px; background: #ff6b6b; color: white; border: none; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 15px rgba(255,107,107,0.4); display: flex; align-items: center; justify-content: center; transition: 0.3s;">
+        <i id="chat-icon" class="bi bi-chat-dots-fill" style="font-size: 24px;"></i>
+    </button>
+</div>
+
+<script>
+    function toggleChat() {
+        var chatWindow = document.getElementById('chat-window');
+        var chatIcon = document.getElementById('chat-icon');
+        
+        if (chatWindow.style.display === 'none') {
+            chatWindow.style.display = 'block';
+            chatIcon.classList.remove('bi-chat-dots-fill');
+            chatIcon.classList.add('bi-x-lg'); // เปลี่ยนไอคอนเป็นกากบาท
+        } else {
+            chatWindow.style.display = 'none';
+            chatIcon.classList.remove('bi-x-lg');
+            chatIcon.classList.add('bi-chat-dots-fill'); // เปลี่ยนไอคอนกลับเป็นแชท
+        }
+    }
+</script>
+</body>
+</html>
